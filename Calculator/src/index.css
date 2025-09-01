@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  width: 340px;
+  height: 95vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calculator {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 15px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s;
+}
+
+.calculator:hover {
+  transform: scale(1.03);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+}
+
+.display {
+  background: #111;
+  color: #00ff9d;
+  padding: 15px 10px;
+  border-radius: 15px;
+  text-align: right;
+  margin-bottom: 15px;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-x: auto;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.display .expression {
+  font-size: 1.4rem;
+  color: #eee;
+  opacity: 0.8;
+}
+
+.display .result {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #00ff9d;
+  text-shadow: 0 0 12px rgba(0, 255, 157, 0.7);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.btn {
+  padding: 16px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: rgba(34, 34, 34, 0.9);
+  color: #fff;
+  transition: transform 0.15s ease, background 0.3s ease, box-shadow 0.3s;
+}
+
+.btn.number {
+  background: rgba(51, 51, 51, 0.9);
+}
+
+.btn.operator {
+  background: rgba(68, 68, 68, 0.9);
+  color: #00f7ff;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #00ff9d, #00f7ff);
+  color: #111;
+  transform: scale(1.07);
+  box-shadow: 0 0 15px rgba(0, 255, 157, 0.8), 0 0 25px rgba(0, 247, 255, 0.6);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn.empty {
+  visibility: hidden;
+}
+
+/* Animation for smooth load */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn.equal {
+  grid-row: span 2; /* 2 rows ka height le lega */
+  background: #00f7ff;
+  color: #111;
+  font-size: 1.5rem;
+}
